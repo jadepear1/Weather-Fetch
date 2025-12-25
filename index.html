@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather Fetch</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+  </head>
+  <body class="theme-dark">
+    <button class="settings-icon-button" id="open-settings" aria-label="Open settings">
+      ⚙
+    </button>
+    <main>
+      <section class="hero">
+        <h1>World Weather</h1>
+        <p class="hero-subtitle">Preview weather around the world, then scroll down to check your city.</p>
+
+        <div class="preview-grid">
+          <article class="preview-card preview-card--clear">
+            <h2>New York</h2>
+            <p class="preview-temp">72°F · Clear skies</p>
+            <p class="preview-meta">Tap in your own city below to see the live forecast.</p>
+          </article>
+
+          <article class="preview-card preview-card--clouds">
+            <h2>London</h2>
+            <p class="preview-temp">64°F · Cloudy</p>
+            <p class="preview-meta">Great for testing cooler, overcast conditions.</p>
+          </article>
+
+          <article class="preview-card preview-card--rain">
+            <h2>Tokyo</h2>
+            <p class="preview-temp">68°F · Light rain</p>
+            <p class="preview-meta">Try searching for Tokyo to compare with live data.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="weather-section" class="app">
+        <h2>Check the weather</h2>
+        <p>Enter a city or location to see the current weather anywhere in the world.</p>
+        <form id="weather-form">
+          <input
+            type="text"
+            id="location-input"
+            placeholder="e.g. Tokyo, Japan"
+            aria-label="Location"
+            required
+          />
+          <button type="submit">Get Weather</button>
+        </form>
+
+        <section id="weather-result" aria-live="polite"></section>
+
+        <div id="settings-modal-backdrop" class="settings-backdrop" hidden>
+          <div class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+            <div class="settings-modal-header">
+              <h2 id="settings-modal-title">Settings</h2>
+              <button class="settings-close-button" id="close-settings" aria-label="Close settings">
+                ×
+              </button>
+            </div>
+
+            <section class="settings-panel" aria-label="Weather settings">
+              <div class="settings-row">
+                <span>Theme:</span>
+                <label>
+                  <input type="radio" name="theme" value="dark" id="theme-dark" checked />
+                  <span>Dark</span>
+                </label>
+                <label>
+                  <input type="radio" name="theme" value="light" id="theme-light" />
+                  <span>Light</span>
+                </label>
+              </div>
+
+              <div class="settings-row">
+                <span>Temperature units:</span>
+                <label>
+                  <input type="radio" name="temp-unit" value="metric" id="unit-c" checked />
+                  <span>°C</span>
+                </label>
+                <label>
+                  <input type="radio" name="temp-unit" value="imperial" id="unit-f" />
+                  <span>°F</span>
+                </label>
+              </div>
+
+              <div class="alerts-toggle-row">
+                <label class="alerts-toggle">
+                  <input type="checkbox" id="alerts-toggle" />
+                  <span>Enable emergency weather alerts</span>
+                </label>
+              </div>
+            </section>
+          </div>
+        </div>
+  </body>
+</html>
